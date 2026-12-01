@@ -1,0 +1,136 @@
+/* ============================================================================
+   dark.css — mode gelap. Aktif bila <html data-mode="dark"> (diatur theme.js).
+   Dimuat paling akhir. Dibungkus @media screen supaya cetak (slip) tetap terang.
+   ============================================================================ */
+@media screen {
+html[data-mode="dark"] {
+    color-scheme: dark;
+    --primary-light: rgba(59, 130, 246, .16);
+    --bg-main: #0B1220;
+    --bg-light: #0B1220;
+    --text-dark: #E2E8F0;
+    --text-muted: #94A3B8;
+    --border: #2B3A52;
+}
+
+html[data-mode="dark"] body { background: var(--bg-main); color: var(--text-dark); }
+
+/* ---- Permukaan kartu / panel ---- */
+html[data-mode="dark"] .top-navbar,
+html[data-mode="dark"] .navbar,
+html[data-mode="dark"] .sidebar,
+html[data-mode="dark"] .white-card,
+html[data-mode="dark"] .set-card,
+html[data-mode="dark"] .gear-card,
+html[data-mode="dark"] .modal-box,
+html[data-mode="dark"] .auth-card,
+html[data-mode="dark"] .card,
+html[data-mode="dark"] .due-item,
+html[data-mode="dark"] .step-badge,
+html[data-mode="dark"] .slip,
+html[data-mode="dark"] footer,
+html[data-mode="dark"] .pill {
+    background: #162033;
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+
+/* ---- Permukaan kedua (input, kolom tabel, widget) ---- */
+html[data-mode="dark"] .search-bar,
+html[data-mode="dark"] .icon-btn,
+html[data-mode="dark"] .nav-link,
+html[data-mode="dark"] .qp-btn,
+html[data-mode="dark"] .profile-widget,
+html[data-mode="dark"] .menu-item:hover,
+html[data-mode="dark"] .gear-card.selected,
+html[data-mode="dark"] .select-box,
+html[data-mode="dark"] .card-foot,
+html[data-mode="dark"] th,
+html[data-mode="dark"] .selected-list li,
+html[data-mode="dark"] .gear-schedule,
+html[data-mode="dark"] .choice span,
+html[data-mode="dark"] .thumb,
+html[data-mode="dark"] .card-img,
+html[data-mode="dark"] .gear-img {
+    background: #101A2B;
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+html[data-mode="dark"] .select-box.disabled { background: #0E1626; color: #64748B; }
+html[data-mode="dark"] .pill.active,
+html[data-mode="dark"] .pg-btn.active { background: #2563EB; border-color: #2563EB; color: #fff; }
+html[data-mode="dark"] .menu-item.active,
+html[data-mode="dark"] .choice input:checked + span { background: var(--primary-light); color: #93C5FD; border-color: #3B82F6; }
+
+html[data-mode="dark"] .sidebar-section,
+html[data-mode="dark"] td,
+html[data-mode="dark"] .select-box,
+html[data-mode="dark"] .card-foot { border-color: #223048; }
+html[data-mode="dark"] .profile-widget { border-color: var(--border); }
+
+/* ---- Form ---- */
+html[data-mode="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+html[data-mode="dark"] select,
+html[data-mode="dark"] textarea,
+html[data-mode="dark"] .form-group input,
+html[data-mode="dark"] .user-search input,
+html[data-mode="dark"] .return-item select {
+    background: #0E1626;
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+html[data-mode="dark"] input:focus,
+html[data-mode="dark"] select:focus,
+html[data-mode="dark"] textarea:focus { border-color: #3B82F6; background: #0B1220; }
+html[data-mode="dark"] ::placeholder { color: #64748B; opacity: 1; }
+html[data-mode="dark"] input[type="datetime-local"] { color-scheme: dark; }
+html[data-mode="dark"] .btn-outline { background: transparent; color: #93C5FD; border-color: #3B82F6; }
+html[data-mode="dark"] .btn-cancel { background: #101A2B; border-color: var(--border); color: var(--text-dark); }
+
+/* ---- Teks ---- */
+html[data-mode="dark"] h1, html[data-mode="dark"] h2, html[data-mode="dark"] h3, html[data-mode="dark"] h4,
+html[data-mode="dark"] label, html[data-mode="dark"] b, html[data-mode="dark"] strong { color: inherit; }
+html[data-mode="dark"] .menu-item { color: #CBD5E1; }
+html[data-mode="dark"] .menu-item.active { color: #93C5FD; }
+html[data-mode="dark"] .brand-logo, html[data-mode="dark"] .brand { color: #60A5FA; }
+html[data-mode="dark"] .gear-code, html[data-mode="dark"] .btn-slip { }
+html[data-mode="dark"] a.link-letter, html[data-mode="dark"] .pg-btn { color: #93C5FD; }
+html[data-mode="dark"] .pg-btn { background: #162033; border-color: var(--border); }
+html[data-mode="dark"] .select-label { color: #93C5FD; }
+
+/* ---- Alert & kotak informasi ---- */
+html[data-mode="dark"] .alert-success { background: #07261C; border-color: #0F6B4B; color: #6EE7B7; }
+html[data-mode="dark"] .alert-error,
+html[data-mode="dark"] .form-error,
+html[data-mode="dark"] .conflict-note,
+html[data-mode="dark"] .gear-conflict { background: #2A1013; border-color: #7F1D1D; color: #FCA5A5; }
+html[data-mode="dark"] .alert-warn,
+html[data-mode="dark"] .due-banner,
+html[data-mode="dark"] .rules-box { background: #2B2008; border-color: #7A5A12; color: #FCD34D; }
+html[data-mode="dark"] .rules-box b { color: #FDE68A; }
+html[data-mode="dark"] .btn-letter { background: var(--primary-light); color: #93C5FD; border-color: #1E40AF; }
+html[data-mode="dark"] .btn-cancel-req { background: #2A1013; border-color: #7F1D1D; color: #FCA5A5; }
+
+/* ---- Badge: warna pastel dibuat lebih redup ---- */
+html[data-mode="dark"] .badge { filter: brightness(.92) saturate(1.05); }
+
+/* ---- Tabel / baris ---- */
+html[data-mode="dark"] tr:hover td { background: rgba(148, 163, 184, .06); }
+html[data-mode="dark"] .row-inactive { opacity: .55; }
+
+/* ---- Halaman publik (login/register/katalog) ---- */
+html[data-mode="dark"] .hero { filter: brightness(.9); }
+html[data-mode="dark"] .gradient-panel { filter: brightness(.88); }
+html[data-mode="dark"] .btn-primary { color: #fff; }
+
+/* ---- Gambar & avatar ---- */
+html[data-mode="dark"] .avatar-circle.has-img { background: #1E293B; }
+html[data-mode="dark"] img.gear-img, html[data-mode="dark"] img.card-img { filter: brightness(.92); }
+
+/* ---- Slip peminjaman di layar ---- */
+html[data-mode="dark"] body.receipt-page, html[data-mode="dark"] .slip-wrap { background: var(--bg-main); }
+html[data-mode="dark"] .slip { box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+/* ---- Kotak info (guru/admin) ---- */
+html[data-mode="dark"] .info-box { background: #14233F; border-color: #1E40AF; color: #BFDBFE; }
+html[data-mode="dark"] .info-box b { color: #93C5FD; }
+}

@@ -1,0 +1,153 @@
+/* ============================================================================
+   common.css — gaya bersama (dimuat SETELAH css tiap halaman)
+   Berisi: komponen tambahan, tombol form, pagination, dan layout responsif
+   untuk layar kecil (sidebar tetap 280px sebelumnya membuat HP tidak bisa dipakai).
+   ============================================================================ */
+
+/* ---- Alert ---- */
+.alert-success, .alert-error, .alert-warn {
+    padding: 13px 18px; border-radius: 12px; margin-bottom: 20px;
+    font-size: 13.5px; font-weight: 600; line-height: 1.5;
+}
+.alert-success { background: #ECFDF5; border: 1px solid #A7F3D0; color: #047857; }
+.alert-error   { background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; }
+.alert-warn    { background: #FFFBEB; border: 1px solid #FDE68A; color: #B45309; }
+
+/* ---- Form inline & tombol ikon (logout sekarang berupa form POST) ---- */
+.inline-form { display: inline; margin: 0; }
+button.icon-btn { cursor: pointer; font-family: inherit; }
+
+/* ---- Badge status tambahan (yang belum ada di css halaman) ---- */
+.badge-overdue   { background: #FEE2E2; color: #B91C1C; }
+.badge-cancelled { background: #E2E8F0; color: #475569; }
+.badge-inactive  { background: #E2E8F0; color: #475569; }
+
+/* ---- Pagination ---- */
+.pagination { display: flex; gap: 6px; justify-content: center; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+.pg-btn {
+    padding: 7px 12px; border: 1px solid #E2E8F0; border-radius: 8px; background: #fff;
+    color: #475569; font-size: 12.5px; font-weight: 600; text-decoration: none;
+}
+.pg-btn:hover { border-color: #2563EB; color: #2563EB; }
+.pg-btn.active { background: #2563EB; border-color: #2563EB; color: #fff; }
+.pg-btn.disabled { opacity: .45; pointer-events: none; }
+.pg-gap { color: #94A3B8; padding: 0 2px; }
+
+/* ---- Tabel dapat digulir horizontal di layar sempit ---- */
+.white-card { overflow-x: auto; }
+.sticky-form { overflow-x: visible; }
+
+/* ---- Fokus keyboard yang terlihat ---- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid #2563EB; outline-offset: 2px;
+}
+
+/* ---- Modal: bisa digulir bila konten tinggi ---- */
+.modal-box { max-height: 90vh; overflow-y: auto; }
+
+/* ============================================================================
+   Fitur khusus halaman siswa
+   ============================================================================ */
+.filter-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.filter-bar .filter-pills { margin-bottom: 8px; }
+.toggle-available { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #475569; cursor: pointer; padding: 8px 0; }
+.toggle-available input { accent-color: #2563EB; width: 15px; height: 15px; }
+.result-count { font-size: 12px; color: #64748B; margin-bottom: 12px; min-height: 16px; }
+a.pill { text-decoration: none; display: inline-block; }
+.history-filter { margin-bottom: 16px; }
+
+.gear-schedule {
+    background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 10px;
+    padding: 8px 10px; font-size: 11.5px; color: #475569; margin-bottom: 10px; line-height: 1.6;
+}
+.gear-schedule span { display: block; }
+.gear-conflict {
+    background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; border-radius: 10px;
+    padding: 7px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+}
+.gear-conflict[hidden] { display: none; }
+.gear-card.conflict { opacity: .55; }
+.gear-card.conflict .select-box { cursor: not-allowed; color: #94A3B8; }
+
+.selected-list { list-style: none; margin: -4px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.selected-list:empty { display: none; }
+.selected-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 6px 10px; font-size: 12.5px;
+}
+.selected-list button {
+    border: none; background: transparent; color: #94A3B8; font-size: 18px; line-height: 1; cursor: pointer;
+}
+.selected-list button:hover { color: #DC2626; }
+
+.field-hint { display: block; margin-top: 6px; font-size: 11.5px; color: #64748B; line-height: 1.45; }
+.field-hint.bad { color: #DC2626; font-weight: 600; }
+.form-error { background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; }
+.form-error[hidden] { display: none; }
+.btn-submit:disabled { opacity: .65; cursor: wait; }
+
+.btn-cancel-req {
+    margin-top: 6px; border: 1px solid #FECACA; background: #FEF2F2; color: #DC2626;
+    padding: 5px 11px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+.btn-cancel-req:hover { background: #FEE2E2; }
+.link-letter { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: #2563EB; text-decoration: none; }
+.link-letter:hover { text-decoration: underline; }
+
+/* ---- Input per-alat di modal pengembalian (admin) ---- */
+.return-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.return-item { display: grid; grid-template-columns: 1fr 190px; gap: 10px; align-items: center; font-size: 13px; }
+.return-item select { width: 100%; padding: 8px 10px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 13px; }
+
+/* ============================================================================
+   Responsif: tablet & HP
+   ============================================================================ */
+@media (max-width: 900px) {
+    .top-navbar { padding: 0 14px !important; gap: 10px; }
+    .nav-left { gap: 12px !important; flex: 1; min-width: 0; }
+    .brand-logo { width: auto !important; font-size: 18px !important; white-space: nowrap; }
+    .search-bar { width: auto !important; flex: 1; min-width: 0; padding: 8px 12px !important; }
+    .nav-right { gap: 8px !important; }
+    .nav-user span { display: none; }
+
+    .sidebar {
+        position: static !important; width: 100% !important; min-width: 0 !important;
+        margin-top: 72px; padding: 16px !important; gap: 14px;
+        border-right: none !important; border-bottom: 1px solid #E2E8F0; overflow: visible !important;
+    }
+    .menu-list { flex-direction: row !important; flex-wrap: wrap; margin-top: 14px !important; }
+    .menu-item { width: auto !important; flex: 1 1 140px; }
+
+    .main-content { margin-left: 0 !important; margin-top: 0 !important; padding: 20px 14px !important; }
+    .page-header { flex-wrap: wrap; gap: 10px; }
+    .catalog-layout, .gradient-cards, .inventory-grid { grid-template-columns: 1fr !important; }
+    .sticky-form { position: static !important; }
+    table { min-width: 620px; }
+    .return-item { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+    .gear-grid { grid-template-columns: 1fr !important; }
+    .modal-box { width: calc(100% - 24px) !important; padding: 20px !important; }
+    .g-card h1 { font-size: 24px !important; }
+}
+
+@media print {
+    .pagination, .filter-bar, .btn-cancel-req { display: none !important; }
+}
+
+/* ---- Avatar dengan foto ---- */
+.avatar-circle.has-img { padding: 0; overflow: hidden; background: #E2E8F0; }
+.avatar-circle.has-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+a.icon-btn.gear { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.form-error[hidden] { display: none; }
+.form-error { background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; margin: 8px 0; }
+
+/* ---- Tombol cepat bahasa/tema (halaman publik) ---- */
+.quick-prefs { display: inline-flex; gap: 6px; margin: 0; }
+.qp-btn {
+    border: 1px solid #E2E8F0; background: #F8FAFC; color: #475569; border-radius: 10px;
+    padding: 8px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.qp-btn:hover { border-color: #2563EB; color: #2563EB; }
+.icon-btn.gear:hover { border-color: #2563EB; color: #2563EB; }
